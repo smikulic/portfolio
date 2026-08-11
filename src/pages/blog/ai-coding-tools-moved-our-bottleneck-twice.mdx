@@ -1,0 +1,99 @@
+---
+layout: ../../layouts/BlogPost.astro
+title: "AI Coding Tools Moved Our Bottleneck Twice"
+# title: "AI Didn't Make My Team Type Faster. It Collapsed Two Phases Into One."
+description: "Everyone measures AI coding tools by how quickly they produce code. Setting them up for a team under deadline pressure moved our bottleneck twice, and taught me that rules about how an agent behaves matter more than rules about style."
+date: "2026-08-09"
+tags: ["AI", "engineering", "process", "startups"]
+# hero: "../../src/images/blog/movieo-old.jpg"
+---
+
+Every conversation I have about AI coding tools starts in the same place: how much faster is it?
+
+Then I spent a few months setting these tools up for a team rather than for myself, and the change that made a difference turned out to be something I was not expecting.
+
+<br />
+### Our problem was never typing speed
+
+We had tight deadlines and a discovery process that took too long before anything shipped.
+
+The worst part was not the discovery itself. It was the order things happened in. Technical discovery would surface a blocker, some assumption in the design that the API could not support, and by then product and design had moved on to the next thing. Every question meant waiting for people to come back to a feature they had mentally closed.
+
+**That round trip was where the time went.**
+
+Faster code generation does nothing for that. If anything it makes it worse, because you arrive at the wrong approach sooner and with more code already written.
+
+<br />
+### What we changed
+
+Now, while I write the technical solution and task breakdown, I run an agent in planning mode alongside it.
+
+I give it the initial requirement and the design screens, then talk through the approach: the UX, the edge cases, and which existing patterns it should follow so we do not drift from the architecture we already have. It builds a mock or a roughly usable version while we talk.
+
+But the point here is not the mock. **The point is that it reaches the blocker nodes faster!**
+
+Instead of finding out in week two that a screen assumes data the API cannot return in one call, we find out the same afternoon, while design still has the file open and product still remembers why they asked for it, and without elaborate sync meetings between backend and frontend teams. The question is asked while everyone is still thinking about it.
+
+The output of discovery changed shape too. The follow-up tasks became polish, detailed UI work, proper edge case coverage and testing, pattern abstraction.
+
+<br />
+### Then the bottleneck moved
+
+Code started arriving faster than it could be reviewed, so review became the constraint. Each change looked plausible, and reviewers carried the whole load of catching the ones that were technically fine but structurally wrong.
+
+That was the hardest category to catch. Not bugs. Things like a hardcoded set of keys where a generic interface belonged, or state lifted up through context for no reason, or a type redefined inline when a shared one already existed three folders away. Every one of those passes a test suite.
+
+**In essence, we did not remove a constraint, we relocated it.**
+
+<br />
+### Linter rules, but for our AI agents
+
+The fix was obviously not more code reviews or additional QA resources. It was giving the agents the rules a new team member would get, in a form they read every time.
+
+Some of it is what you would expect: where things live, which shared types to reuse, which patterns we have deliberately rejected.
+
+Some of it is smaller than you would expect. The workspace package names do not match their directory names, so filtered commands kept failing until one line in a rules file fixed it permanently. The agent was not being stupid, it just did not know something nobody had written down.
+
+But the rules that changed the most were not about code style at all. **They were about how the agent should behave.**
+
+The verification protocol I wrote is the clearest example. It says:
+
+- Verify **once** at the end of a unit of work, not after every edit. A unit of work is what was actually asked for. If ten edits land one bug fix, verify once.
+- Chain the checks into a **single command**, so one approval covers all of them instead of test, lint and build step individually.
+- Lint **only the files that were touched**, not the whole workspace, so preexisting problems do not drown the ones you just introduced.
+- Do not pipe the output anywhere. Pipes push the command outside the allowlist and force another permission prompt.
+
+None of that is about writing better code. **It is about not wasting the human's attention**: fewer interruptions, less noise, and output you can actually read. That turned out to matter more than any style rule I wrote.
+
+<br />
+### The third bottleneck might be us
+
+Twice now the pattern was the same: find the constraint, write conventions around it, watch it move somewhere else. The third time I am less sure the conventions help.
+
+As delivery accelerates, I think we are slowly giving up some cognitive ownership of the system. We still map the product, we are still in the decisions, and we still review everything. But the volume of new code passing through is high enough that I am not certain anyone holds the whole picture the way we used to.
+
+Call it speed debt. It does not show up in any metric I have. It shows up the day someone needs to reason about a part of the app nobody has thought hard about in three months.
+
+Our answer so far is to tier quality by domain. We hold the line hard where being wrong is expensive, and let the rest slip a little so we can keep moving.
+
+It bought us real speed: delivery sped up enough that we could shift capacity elsewhere, which is the kind of outcome that shows up in a roadmap.
+
+But it is a bet, not a solution. **That bet has an expiry date and I do not know when it is.**
+
+<br />
+### What founders should take away in 2026
+
+- **Measure which phase disappeared, not how fast people type.** If nothing about your process changed shape, you bought a faster keyboard.
+- **Expect the bottleneck to move, and write conventions for wherever it lands.** Ours went from waiting on product and design to code review in about a month.
+- **Rules about behaviour beat rules about style.** How the agent verifies, interrupts and reports is worth more than telling it your naming conventions.
+
+<p class="prominent">The teams getting real value from these tools are not the ones producing the most code. They are the ones who noticed which part of their process had become unnecessary, and stopped doing it.</p>
+
+<br />
+### What I carry into my work today
+
+I am more sceptical of the productivity framing than I was a year ago, and more convinced the tools matter. Both are true.
+
+When I join a team now, the first thing I look for is not whether they use AI tooling. It is whether anyone has written down how their codebase actually works, and whether anyone reads it. Every useful thing I have described here depends on that, and it was worth doing long before any of this existed.
+
+The rest is just typing ;)
