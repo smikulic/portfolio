@@ -22,20 +22,32 @@ function SectionGlean() {
       </div>
 
       <p>
-        Glean Analytics is a{" "}
+        Glean.ai is an{" "}
         <b>AI-powered spend intelligence solution from New York</b> that saves
         companies money by analyzing expense drivers and finding line-item level
         insights often overlooked by finance teams and budget owners.
       </p>
       <p>
-        When I joined the team was in their pre-revenue stage with seed funding
-        round, and my role was to:
-        <ul>
-          <li>improve development team feature delivery speed</li>
-          <li>increase estimation accuracy</li>
-          <li>help with key features for growth of the company and product</li>
-        </ul>
+        <b>Update:</b> Glean.ai was{" "}
+        <a
+          href="https://pipe.com/resources/press-releases/pipe-acquires-glean-ai-to-add-spend-management-to-suite-of-embedded-financial-solutions"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          acquired by Pipe
+        </a>{" "}
+        in April 2025.
       </p>
+      <p>
+        When I joined the team was pre-revenue and early stage, and my role was
+        to:
+      </p>
+      <ul>
+        <li>improve development team feature delivery speed</li>
+        <li>increase estimation accuracy</li>
+        <li>help with key features for growth of the company and product</li>
+      </ul>
+
       <p className="prominent">
         <b>
           Steps I took or strongly pushed the team in order to achieve these
@@ -122,7 +134,7 @@ function SectionGlean() {
         <ul>
           <li>
             <b>
-              Series A funding -{" "}
+              Seed round ($10.8M raised in total) -{" "}
               <a
                 href="https://techcrunch.com/2022/03/08/ex-better-com-cfo-raises-10-8m-to-build-glean-ai-or-accounts-payable-with-a-brain/"
                 target="_blank"

@@ -20,15 +20,12 @@ function SectionIntro() {
         </div>
         <div className="profile-content">
           <h1 className="headline">
-            Senior product engineer. Building web and mobile products end to end
-            since 2012.
+            Senior software engineer and team lead
           </h1>
           <h3 className="subheadline">
-            Most of my depth is in fintech, the features that move money:
-            regulated banking, payments, wealth management and consumer finance.
-            International payments at Glean, marketplace search at Credit Karma,
-            core product at solarisBank in Berlin. Usually the first or lead
-            engineer, working directly with founders.
+            15+ years, mostly in SaaS and FinTech, building features that move
+            money: banking, payments and wealth management. I lead teams, stay
+            hands-on and work directly with founders.
           </h3>
         </div>
       </div>
