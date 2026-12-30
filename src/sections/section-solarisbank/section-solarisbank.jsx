@@ -52,7 +52,7 @@ function SectionSolarisbank() {
         <li>
           <b>
             Features that used to take up to three days to develop could now be
-            done within three to four hours.
+            done within a few hours.
           </b>
         </li>
         <li>

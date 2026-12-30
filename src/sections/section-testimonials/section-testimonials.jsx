@@ -39,7 +39,7 @@ function SectionTestimonials() {
           </picture>
           <div className="name">
             Howard Katzenberg, <br />
-            Founder of Glean AI
+            Founder of Glean.ai
           </div>
         </div>
       </div>

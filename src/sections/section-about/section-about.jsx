@@ -20,12 +20,12 @@ function SectionAbout() {
       <br />
       <p>
         Various experience throughout Berlin startups has brought me to one of
-        the highly successfull companies in San Francisco where I strived as a
+        the highly successful companies in San Francisco where I thrived as a
         software engineer.
       </p>
       <br />
       <p>
-        My personal preference for remote work has prevailed and had brough me
+        My personal preference for remote work has prevailed and brought me
         back home mid 2019 where I quickly launched a small Web Consultancy
         business - Code Well Studio - and now looking forward to provide my
         extensive experience to you!

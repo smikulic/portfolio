@@ -73,7 +73,7 @@ function SectionWork() {
       <div className="project">
         <a
           className="project-image"
-          href="https://www.gleancompany.com/"
+          href="https://www.glean.ai/"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -81,24 +81,32 @@ function SectionWork() {
             <source
               srcSet={gleanProjectImg.src}
               type="image/webp"
-              alt="Glean"
+              alt="Glean.ai"
             />
-            <img src={gleanProjectImgJpg.src} alt="Glean" />
+            <img src={gleanProjectImgJpg.src} alt="Glean.ai" />
           </picture>
         </a>
         <div className="project-description">
-          <h3>Glean</h3>
+          <h3>Glean.ai</h3>
           <p>
-            Glean is Smart AP that gives finance teams visibility, clarity, and
-            confidence with their vendor spend. Recently&nbsp;
+            Glean.ai is Smart AP that gives finance teams visibility, clarity, and
+            confidence with their vendor spend. It{" "}
             <a
               href="https://techcrunch.com/2022/03/08/ex-better-com-cfo-raises-10-8m-to-build-glean-ai-or-accounts-payable-with-a-brain/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              raised 10.8m
-            </a>
-            . You can automate accounting workflows and identify savings
+              raised $10.8M
+            </a>{" "}
+            and was{" "}
+            <a
+              href="https://pipe.com/resources/press-releases/pipe-acquires-glean-ai-to-add-spend-management-to-suite-of-embedded-financial-solutions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              acquired by Pipe
+            </a>{" "}
+            in 2025. You can automate accounting workflows and identify savings
             opportunities at the line-item level as well as get the big picture
             on your company’s spend.
           </p>
@@ -107,7 +115,7 @@ function SectionWork() {
               <button className="primary">Case study</button>
             </a>
             <a
-              href="https://www.gleancompany.com/"
+              href="https://www.glean.ai/"
               target="_blank"
               rel="noopener noreferrer"
             >

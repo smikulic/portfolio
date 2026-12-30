@@ -11,7 +11,7 @@ import "./section-glean.css";
 function SectionGlean() {
   return (
     <div className="section section-page">
-      <h1>Glean</h1>
+      <h1>Glean.ai</h1>
       <div className="tech">
         <span>React</span>
         <span>Highcharts</span>
@@ -65,9 +65,9 @@ function SectionGlean() {
               <source
                 srcSet={gleanPaymentOneImg.src}
                 type="image/webp"
-                alt="Glean Payment"
+                alt="Glean.ai Payment"
               />
-              <img src={gleanPaymentOneImgJpg.src} alt="Glean Payment" />
+              <img src={gleanPaymentOneImgJpg.src} alt="Glean.ai Payment" />
             </picture>
           </div>
           <div className="section-img">
@@ -75,9 +75,9 @@ function SectionGlean() {
               <source
                 srcSet={gleanPaymentTwoImg.src}
                 type="image/webp"
-                alt="Glean Payment"
+                alt="Glean.ai Payment"
               />
-              <img src={gleanPaymentTwoImgJpg.src} alt="Glean Payment" />
+              <img src={gleanPaymentTwoImgJpg.src} alt="Glean.ai Payment" />
             </picture>
           </div>
         </div>
@@ -89,9 +89,9 @@ function SectionGlean() {
               <source
                 srcSet={gleanHomepageImg.src}
                 type="image/webp"
-                alt="Glean Homepage"
+                alt="Glean.ai Homepage"
               />
-              <img src={gleanHomepageImgJpg.src} alt="Glean Homepage" />
+              <img src={gleanHomepageImgJpg.src} alt="Glean.ai Homepage" />
             </picture>
           </div>
           <div className="section-img">
@@ -99,9 +99,9 @@ function SectionGlean() {
               <source
                 srcSet={gleanCompareImg.src}
                 type="image/webp"
-                alt="Glean Compare"
+                alt="Glean.ai Compare"
               />
-              <img src={gleanCompareImgJpg.src} alt="Glean Compare" />
+              <img src={gleanCompareImgJpg.src} alt="Glean.ai Compare" />
             </picture>
           </div>
         </div>

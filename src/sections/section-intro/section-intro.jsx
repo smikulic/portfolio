@@ -20,13 +20,13 @@ function SectionIntro() {
         </div>
         <div className="profile-content">
           <h1 className="headline">
-            Senior software engineer and team lead
+            I'm a web development expert, specialized in SaaS & fintech.
           </h1>
-          <h3 className="subheadline">
-            15+ years, mostly in SaaS and FinTech, building features that move
-            money: banking, payments and wealth management. I lead teams, stay
-            hands-on and work directly with founders.
-          </h3>
+          <h2 className="subheadline">
+            For 15 years I've helped startups and scaleups launch and grow their
+            products, in Berlin, San Francisco and remotely. I'd be happy to
+            help with yours.
+          </h2>
         </div>
       </div>
       <div className="technologies">
