@@ -2,96 +2,49 @@
 layout: ../../layouts/BlogPost.astro
 title: "AI Coding Tools Moved Our Bottleneck Twice"
 # title: "AI Didn't Make My Team Type Faster. It Collapsed Two Phases Into One."
-description: "Everyone measures AI coding tools by how quickly they produce code. Setting them up for a team moved the bottleneck twice, and taught me that rules about how an agent behaves matter more than rules about style."
+description: "People keep asking how much faster AI coding tools make me. Typing was never what slowed me down. Here is what changed, what helped, and what I haven't figured out yet."
 date: "2026-11-25"
 tags: ["AI", "engineering", "process", "startups"]
 # hero: "../../src/images/blog/movieo-old.jpg"
 ---
 
-Every conversation I have about AI coding tools starts in the same place: how much faster is it?
-
-Then I started setting these tools up for teams rather than just for myself, and the change that mattered was one I had not expected.
+Whenever AI coding tools come up, someone asks me how much faster they make me. Fair question, but I don't think typing was ever what slowed me down.
 
 <br />
-### The problem is rarely typing speed
+### Finding the problems earlier
 
-On most product teams, the slow part is the path from an idea to a buildable plan.
+You know how it goes. Design is done, everyone has moved on to the next feature, and then an engineer finds out the API can't return what the screen needs. Now you have to pull people back into something they'd already forgotten about.
 
-Technical discovery often surfaces a blocker after everyone has moved on to the next feature. That is nobody's fault, it is the order of the work.
+So these days, while I'm writing the technical solution, I have an agent open in planning mode. I give it the requirements and the designs, and we talk through the UX, the edge cases and the patterns it should follow. It usually builds a rough mock along the way.
 
-**The round trip is where the time goes.**
-
-Faster code generation does nothing for that. If anything it makes it worse, because you arrive at the wrong approach sooner and with more code already written.
+I mostly throw the mock away. What I want are the awkward questions, on the same day, while everyone still remembers the feature.
 
 <br />
-### What I changed
+### Then came the reviews
 
-While I write the technical solution and task breakdown, I like to run an agent in planning mode alongside it.
+More code means more code to review, and AI code is tricky because it looks fine. It works and the tests pass, but there's a type that already exists somewhere else, or shared state nobody needed.
 
-I give it the initial requirement and the design screens, then talk through the approach: the UX, the edge cases, and which existing patterns to follow so the work fits the architecture. It builds a mock or a roughly usable version while we talk.
+What helped was writing things down for the agent, the way you would for a new colleague: where things live, what to reuse, what to avoid.
 
-But the point here is not the mock. **The point is that it reaches the blocker nodes faster!**
+The most useful rules turned out to be about manners :)
 
-Instead of finding out late that a screen assumes data the API cannot return in one call, you can find out the same day, while the question is still fresh for everyone.
+- Check your work once, when you're finished, instead of after every edit.
+- Run the checks as one command, so I only have to approve it once.
+- Only lint the files you touched.
+- Don't pipe the output, or I'll get yet another permission prompt.
 
-The output of discovery changed shape too. The follow-up tasks became polish, detailed UI work, proper edge case coverage and testing, pattern abstraction.
-
-<br />
-### Then the bottleneck moved
-
-When code arrives faster, review becomes the constraint. Changes can look plausible and still be structurally wrong.
-
-These are not bugs. They are things like duplicated types or unnecessary shared state, and they can all pass a test suite.
-
-**The constraint is not removed, it is relocated.**
+They won't improve the code much, but I get interrupted a lot less.
 
 <br />
-### Linter rules, but for our AI agents
+### What I haven't figured out
 
-What helped was giving agents the rules a new team member would get, in a form they read every time.
+When code arrives this quickly, it's harder to keep the whole system in your head, even if you review every line. I call it speed debt. You notice it when you open a file and realize you don't really know how it works anymore.
 
-Some of it is what you would expect: where things live, which shared types to reuse, which patterns to avoid.
-
-Some of it is small: one line about a naming quirk can stop a command from failing over and over.
-
-But the rules that changed the most were not about code style at all. **They were about how the agent should behave.**
-
-The verification rules I now use are the clearest example:
-
-- Verify **once** at the end of a unit of work, not after every edit. A unit of work is what was actually asked for. If ten edits land one bug fix, verify once.
-- Chain the checks into a **single command**, so one approval covers all of them instead of test, lint and build step individually.
-- Lint **only the files that were touched**, not the whole workspace, so preexisting problems do not drown the ones you just introduced.
-- Do not pipe the output anywhere. Pipes push the command outside the allowlist and force another permission prompt.
-
-None of that is about writing better code. **It is about not wasting the human's attention**: fewer interruptions, less noise, and output you can actually read. That turned out to matter more than any style rule I wrote.
+For now, I'm strict with anything that's expensive to get wrong, like money and permissions, and more relaxed with things that are easy to undo. Ask me again in a year.
 
 <br />
-### The third bottleneck might be understanding
+### If you're a founder
 
-The pattern repeats: find the constraint, write conventions around it, watch it move. I am less sure conventions help the third time.
-
-As delivery accelerates, any team risks losing some shared understanding of its system, even when every change is reviewed.
-
-I call it speed debt. It shows up when someone has to reason about code that nobody has thought hard about in a while.
-
-My answer is to match rigour to risk: strictest where mistakes are expensive, lighter where changes are easy to reverse.
-
-It is a trade-off, not a solution, and it needs revisiting.
-
-<br />
-### What founders should take away in 2026
-
-- **Measure which phase disappeared, not how fast people type.** If nothing about your process changed shape, you bought a faster keyboard.
-- **Expect the bottleneck to move, and write conventions for wherever it lands.** It often goes from discovery to code review.
-- **Rules about behaviour beat rules about style.** How the agent verifies, interrupts and reports is worth more than telling it your naming conventions.
-
-<p class="prominent">The teams getting real value from these tools are not the ones producing the most code. They are the ones who noticed which part of their process had become unnecessary, and stopped doing it.</p>
-
-<br />
-### What I carry into my work today
-
-I am more sceptical of the productivity framing than I was a year ago, and more convinced the tools matter. Both are true.
-
-When I join a team now, the first thing I look for is whether the way the codebase works is written down. Everything useful here depends on that.
+Before you buy another AI tool, ask your team where they spend their time waiting. And have someone write down how your codebase works. It helps the agents, and it helps the next person you hire.
 
 The rest is just typing ;)
